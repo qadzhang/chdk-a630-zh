@@ -1,0 +1,71 @@
+# ── SVN 元数据 ────────────────────────────────────────────────
+# 本仓库源自官方 CHDK SVN r6358 的工作副本；.svn 保留在本地用于 svn update，不入库
+.svn/
+
+# ── 本地依赖：项目自带 ARM 工具链（约 900 MB）────────────────────
+# 只解包不进系统；重建方法见 AGENTS.md §4 与 README.md
+/toolchain/
+
+# ── 根目录生成物 ──────────────────────────────────────────────
+# Makefile 每次构建生成（含 BUILD_SVNREV）
+/revision.inc
+# 注：localbuildconf.inc 有意入库（OPT_DEFAULT_LANG=chinese，缺它则编译期默认语言回退英文）
+
+# ── 构建产物（通用后缀）───────────────────────────────────────
+*.o
+*.a
+*.elf
+*.syms
+*.bin
+*.dump
+*.flt
+
+# ── 构建产物（按路径）─────────────────────────────────────────
+/bin/*
+/loader/*/main.bin
+/loader/*/main.elf
+/loader/*/main.elf.syms
+/loader/*/main.bin.dump
+/platform/*/libplatform.a
+/platform/*/sub/*/libplatformsub.a
+/platform/*/sub/*/main.bin
+/platform/*/sub/*/main.elf
+/platform/*/sub/*/main.elf.syms
+/platform/*/sub/*/main.bin.dump
+# 只在构建 a630/100c 时生成；注意不能用通配符——
+# platform/g7x2/sub/120a/bin_compat.h 是上游版本化文件，必须入库
+/platform/a630/sub/100c/bin_compat.h
+# 0 字节占位文件；真实的 Canon 固件 dump 绝不入库
+/platform/*/sub/*/PRIMARY.BIN
+/lib/*/.o
+/modules/.o
+/lib/font/font_8x16_uni_packed.h
+/lib/lang/lang_str.h
+/modules/exportlist.inc
+/modules/module_exportlist.h
+/modules/module_hashlist.c
+/CHDK/DATA/logo.dat
+/CHDK/LUALIB/GEN/*.lua
+/doc/camnotes.txt
+/doc/readme.txt
+
+# ── 主机侧工具（make 时用系统 gcc 编出来的可执行文件）────────────
+/tools/code_gen
+/tools/dancingbits
+/tools/finsig_dryos
+/tools/finsig_vxworks
+/tools/font_8x16_pack
+/tools/gen_conf_lua
+/tools/gensig_dryos
+/tools/gensig_vxworks
+/tools/makeexport
+/tools/makelang
+/tools/pakwif
+/tools/elf2flt/elf2flt
+/tools/elf2flt/fltdump
+/tools/packfi2/fi2enc
+/tools/sig_ref_*.bin
+
+# ── 交付物 ────────────────────────────────────────────────────
+# 发行 zip 走 GitHub Releases，不入库；dist/README.md（安装说明）保留
+/dist/*.zip
