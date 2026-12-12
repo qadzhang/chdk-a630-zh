@@ -67,5 +67,5 @@
 /tools/sig_ref_*.bin
 
 # ── 交付物 ────────────────────────────────────────────────────
-# 发行 zip 走 GitHub Releases，不入库；dist/README.md（安装说明）保留
-/dist/*.zip
+# dist/ 下的发行 zip 有意入库（随仓库一起分发）；重出包后要重新 git add 覆盖它。
+# bin/ 里构建产出的两个 zip 仍不入库（见上面的 /bin/*）

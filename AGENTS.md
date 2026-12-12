@@ -13,7 +13,7 @@
 发行包已按 §3 重出并放进 `dist/`；`dist/README.md` 的安装步骤已按 A630 实机特性（背面模式开关、打印/共享键、
 FAT16 + 写保护锁、回放模式开机才出「固件更新」）重写，并经 **用户真机开机实测通过（2026-12-12）**。
 剩余工作：其余功能（RAW / 脚本 / 各模块 / 字库内存余量）逐项验证，以及按需修订译文。
-仓库已 `git init -b main` 并暂存，**首次提交与推送由维护者执行**，见 §11。
+仓库已 `git init -b main` 并完成首次提交（尚未推送），见 §11。
 
 ## 1. 基座事实（均已实测）
 
@@ -67,7 +67,7 @@ A630 平台特性（`platform/a630/notes.txt`）：使用 Propset 1；有真实�
 | `toolchain/` | 本地依赖（**不入 SVN、不入 git**） | 项目自带 ARM 工具链（约 900 MB），见 §4 |
 | `zh/` | 本项目工具 | `gen_cjk_font.py`（生成 + `--check` 缺字自检）、`check_lng.py`（ID/占位符/`\n`/引号/编码/宽度预算自检）、`host_test/`（宿主回归）、`charset.txt`、`preview-*.png` |
 | `bin/` | 构建产物 | 目录本身受版本控制，但 `svn:ignore` 覆盖 `*.BIN *.FIR *.zip caminfo.txt *.FI2` |
-| `dist/` | 交付物 | **唯一**发行包 `a630-100c-1.7.0-6358-full.zip`（自带 `CHDK/FONTS/CJK*.RBF`）+ `README.md` 安装说明；zip **不入 git**（走 GitHub Releases），只有 `README.md` 入库 |
+| `dist/` | 交付物 | **唯一**发行包 `a630-100c-1.7.0-6358-full.zip`（自带 `CHDK/FONTS/CJK*.RBF`）+ `README.md` 安装说明；发行 zip **随仓库入库** |
 | `README.md`、`.gitignore`、`.gitattributes` | 本项目（git） | 仓库说明与入库规则，见 §11 |
 | `logs/worklog.md` | 日志 | **唯一**的过程记录存放处；任何文档不得掺日志 |
 
@@ -286,20 +286,21 @@ CHDK 侧另一条路线见 `Yiduck/chdk-sx220hs-zh`（把 RBF 改成 v4 码点�
 - `toolchain/` 目录必须保留（含 `_debs/` 与 `rootfs/`）；磁盘紧张时可删 `_debs/`（按 §4 重建）。
 - 过程记录一律追加到 `logs/worklog.md`（已建），文档（含本文件）不写日志。
 
-## 11. Git / GitHub 约定（仓库已 `git init -b main` 并暂存，首次提交与推送由维护者执行）
+## 11. Git / GitHub 约定（仓库已 `git init -b main` 并完成首次提交，尚未推送）
 
-- **入库**：SVN 版本化的全部上游文件（8638 个）+ 本项目新增 21 个
+- **入库**：SVN 版本化的全部上游文件（8638 个）+ 本项目新增 22 个
   （`AGENTS.md`、`README.md`、`.gitignore`、`.gitattributes`、`include/cjk_font.h`、`lib/font/cjk_font.c`、
   `CHDK/LANG/chinese.lng`、`CHDK/FONTS/CJK.RBF`、`CHDK/FONTS/CJK16.RBF`、`zh/`（8 个）、
-  `logs/worklog.md`、`dist/README.md`、`localbuildconf.inc`、`tools/docker/autobuild/cfg/.gitkeep`）
-  = **8659 个文件 / 83.8 MB**（最大单文件 419 KB）。
+  `logs/worklog.md`、`dist/README.md`、`dist/a630-100c-1.7.0-6358-full.zip`、`localbuildconf.inc`、`tools/docker/autobuild/cfg/.gitkeep`）
+  = **8660 个文件 / 约 84.7 MB**（最大单文件是 0.9 MB 的发行 zip）。
 - **不入库**（`.gitignore` 已覆盖，提交前用 `git status --ignored` 复核）：`toolchain/`（约 900 MB）、
-  `bin/` 全部产物、`dist/*.zip`、`revision.inc`、`.svn/`、所有 `*.o *.a *.elf *.syms *.bin *.dump *.flt`、
+  `bin/` 全部产物（含构建产出的两个 zip）、`revision.inc`、`.svn/`、所有 `*.o *.a *.elf *.syms *.bin *.dump *.flt`、
   主机侧编译出的 `tools/*` 可执行文件、`platform/a630/sub/100c/PRIMARY.BIN`（0 字节占位）。
 - **绝不提交任何 Canon 固件 dump**。`platform/g7x2/sub/120a/bin_compat.h` 是上游**版本化**文件，
   所以 `.gitignore` 里对 `bin_compat.h` **只能用精确路径** `/platform/a630/sub/100c/bin_compat.h`，
   用通配符会把它误伤掉。
-- 发行 zip 不进仓库，走 **GitHub Releases**；仓库里只留 `dist/README.md` 安装说明。
+- 发行包 `dist/a630-100c-1.7.0-6358-full.zip` **随仓库入库**（用户要求）；重出包后必须重新 `git add` 覆盖它，
+  否则仓库里的 zip 会过期。`bin/` 里构建产出的两个 zip 仍不入库。
 - 改了任何用户可见字符串之后，提交前必须跑完 §9 的 1–3 项（字库自检 / 语言自检 / 宿主回归 / 重出包）。
 - 上游仍是官方 SVN（`guest` / `guest` 只读）：`.svn` 保留在本地并被 git 忽略，`svn update` 仍可用；
   **不向上游提交**。

@@ -19,7 +19,7 @@ Canon PowerShot **A630（固件 1.00C）** 的 CHDK 中文汉化项目：
 | `CHDK/FONTS/CJK.RBF`、`CHDK/FONTS/CJK16.RBF` | 生成的中文点阵字库（24px / 16px，各 592 字形） |
 | `zh/` | `gen_cjk_font.py`（字库生成 + `--check`）、`check_lng.py`、宿主回归 `host_test/` |
 | `localbuildconf.inc` | 编译期默认语言 = chinese |
-| `dist/` | 安装说明 `README.md`；发行 zip 不入库（走 GitHub Releases） |
+| `dist/` | 安装说明 `README.md` + 发行包 `a630-100c-1.7.0-6358-full.zip`（随仓库入库） |
 | `toolchain/` | 项目自带 ARM 工具链，**不入库**（约 900 MB，重建方法见 AGENTS.md §4） |
 
 ## 构建
